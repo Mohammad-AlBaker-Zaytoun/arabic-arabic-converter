@@ -1,0 +1,76 @@
+/* The text that is pasted, and the help dialog. */
+#raw {
+  padding: 6px var(--edge) 36px;
+}
+#raw summary {
+  font-weight: 700;
+  cursor: pointer;
+  width: max-content;
+  max-width: 100%;
+  padding-block: 6px;
+}
+#raw label {
+  display: block;
+  margin: 6px 0;
+  max-width: 75ch;
+}
+#output {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  font-size: 22px;
+  line-height: 1.7;
+  padding: 10px 16px;
+  direction: ltr;
+  unicode-bidi: bidi-override;
+  resize: vertical;
+}
+
+dialog {
+  margin: auto;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 26px 32px 34px;
+  width: min(660px, calc(100vw - 24px));
+  max-height: calc(100svh - 24px);
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #1a1410b8;
+}
+dialog form {
+  float: inline-end;
+  margin-inline-start: 16px;
+}
+dialog h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+dialog h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 20px 0 4px;
+}
+dialog p + p,
+dialog ul + p {
+  margin-top: 8px;
+}
+dialog ul {
+  padding-inline-start: 20px;
+}
+dialog li {
+  margin-bottom: 5px;
+}
+dialog a {
+  color: inherit;
+  font-weight: 700;
+}
+@media (max-width: 500px) {
+  dialog {
+    padding: 18px 18px 26px;
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "arabic-converter",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Makes Arabic text readable in programs that cannot join Arabic letters or write from right to left.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "unicode:fetch": "node scripts/fetch-unicode.mjs",
+    "unicode:build": "node scripts/fetch-unicode.mjs && node scripts/build-unicode-tables.mjs",
+    "test:conformance": "node scripts/fetch-unicode.mjs --tests && vitest run --disable-console-intercept --config vitest.conformance.config.ts",
+    "test:page": "node tests/page/page.test.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "harfbuzzjs": "^1.6.4",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

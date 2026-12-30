@@ -1,0 +1,136 @@
+/* The letter table: every letter in its four shapes. It is also the keyboard. */
+#case {
+  padding: 10px var(--edge) 14px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  --row: 34px;
+}
+.rows {
+  display: grid;
+  grid-template-rows: repeat(4, var(--row));
+  align-items: center;
+  font-size: 13px;
+}
+.rows i {
+  font-style: normal;
+}
+.hint {
+  display: none;
+}
+#letters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+#letters button {
+  display: grid;
+  grid-template-rows: repeat(4, var(--row));
+  font: 800 18px / var(--row) Kufi, Vazirmatn;
+  border-inline-start: 1px solid var(--line);
+  text-align: center;
+  overflow: hidden;
+}
+#letters button:last-child {
+  border-inline-end: 1px solid var(--line);
+}
+#letters button:hover {
+  background: var(--glow);
+}
+#letters button:focus-visible {
+  outline-offset: -3px;
+}
+#letters span {
+  border-bottom: 1px solid var(--line);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+#letters span:first-child {
+  border-top: 1px solid var(--line);
+}
+#letters .on {
+  background: var(--ink);
+  color: var(--lamp);
+}
+#letters .hot {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+#keys {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+#keys button {
+  min-width: 34px;
+  height: 38px;
+  padding: 0 8px;
+  background: var(--glow);
+  font: 700 19px/38px Vazirmatn;
+  text-align: center;
+}
+#keys button:hover {
+  background: var(--paper);
+}
+#keys .word {
+  font-size: 14px;
+}
+
+@media (max-height: 760px) and (min-width: 1101px) {
+  #case {
+    --row: 30px;
+  }
+  #letters button {
+    font-size: 16px;
+  }
+}
+/* Too narrow for one column a letter: one key a letter, with its four shapes side by side. */
+@media (max-width: 1100px) {
+  #case {
+    display: block;
+  }
+  .rows {
+    display: none;
+  }
+  .hint {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  #letters {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    gap: 5px;
+  }
+  #letters button,
+  #letters button:last-child {
+    grid-template: 44px / repeat(4, 1fr);
+    height: 44px;
+    border: 0;
+    background: var(--glow);
+    font-size: 15px;
+    line-height: 42px;
+  }
+  #letters span,
+  #letters span:first-child {
+    border: 0;
+  }
+  #letters span + span {
+    border-inline-start: 1px solid #1a14101f;
+  }
+  #keys button {
+    height: 44px;
+    line-height: 44px;
+    min-width: 42px;
+  }
+}
+@media (forced-colors: active) {
+  #letters .on {
+    outline: 2px solid;
+    outline-offset: -2px;
+  }
+}
