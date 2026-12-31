@@ -7,7 +7,7 @@ text back. You type, every letter becomes a printing block that rolls to its rig
 Current Photoshop, Illustrator, InDesign and After Effects can write Arabic themselves. Switch that on first when you
 can: the text stays normal and easy to edit. Do not paste converted text into a program that already handles Arabic.
 
-Live: https://arabic-typer.netlify.app
+Live: https://arabic.zaytounsolutions.com
 
 ## How it works
 
